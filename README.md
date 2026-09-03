@@ -1,22 +1,38 @@
-# 07finet
+# 07fi.net
 
-## CLI Commands
+Personal site for Austin Geisert. Preact + Vite, hosted on Cloudflare Pages.
 
-``` bash
-# install dependencies
+- Canonical: https://07fi.net
+- Pages hostname: https://07fi-net.pages.dev
+
+Deploys are the **Cloudflare Pages GitHub integration** (this repo). Not GitHub Actions. `wrangler.toml` only documents the Pages project name (`07fi-net`); do not run `wrangler deploy` unless you mean to.
+
+## Scripts
+
+These match `package.json`:
+
+```bash
 npm install
 
-# serve with hot reload at localhost:8080
+# Vite dev server (default http://localhost:5173)
 npm run dev
 
-# build for production with minification
+# production build → dist/
 npm run build
 
-# test the production build locally
-npm run serve
-
-# run tests with jest and enzyme
-npm run test
+# locally preview the production build
+npm run preview
 ```
 
-For detailed explanation on how things work, checkout the [CLI Readme](https://github.com/developit/preact-cli/blob/master/README.md).
+There is no `npm run serve` or `npm run test` script.
+
+## Cloudflare Pages
+
+- Build command: `npm run build`
+- Output directory: `dist`
+- `public/_redirects` is a **path-based** SPA fallback (`/* /index.html 200`). It does **not** implement host-based www→apex and will not fix a www 522.
+- `public/_headers` sets security headers that should not break the SPA (no CSP).
+
+## Stack
+
+Preact, preact-router, MDX (`@mdx-js/rollup` + `@mdx-js/preact`), Sass modules.
