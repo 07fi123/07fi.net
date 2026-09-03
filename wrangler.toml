@@ -1,0 +1,5 @@
+# Documents the Cloudflare Pages project. Do not treat this as a deploy step.
+# Deploys are the Pages GitHub integration on master, not `wrangler deploy`.
+name = "07fi-net"
+compatibility_date = "2026-09-02"
+pages_build_output_dir = "dist"

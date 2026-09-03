@@ -1,0 +1,36 @@
+.page {
+  padding: 25px 20px;
+  min-height: 80%;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: left;
+
+  h1 {
+    text-align: center;
+  }
+
+  p {
+    line-height: 1.5em;
+    font-weight: 400;
+  }
+
+  a {
+    color: #204999;
+  }
+}
+
+.project {
+  margin: 2em 0;
+
+  h2 {
+    margin-bottom: 0.4em;
+    font-size: 1.25em;
+  }
+}
+
+.draft {
+  color: #888;
+  font-size: 0.9em;
+  font-style: italic;
+}

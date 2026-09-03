@@ -3,10 +3,12 @@
 	left: 0;
 	top: 0;
 	width: 100%;
-	height: 56px;
+	min-height: 56px;
+	height: auto;
 	padding: 0;
 	background: white;
 	z-index: 50;
+	overflow: hidden;
 }
 
 .header h1 {
@@ -19,10 +21,12 @@
 	color: #444;
 }
 
-
 .header nav {
 	float: right;
 	font-size: 100%;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
 }
 
 .headerHomeLink{
@@ -58,4 +62,25 @@
 
 .header nav a.active {
 	text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+	.header h1 {
+		float: none;
+		width: 100%;
+		text-align: center;
+		padding: 0;
+	}
+	.header nav {
+		float: none;
+		width: 100%;
+		justify-content: center;
+	}
+	.header nav a {
+		padding: 0 10px;
+		min-width: unset;
+		height: 44px;
+		line-height: 44px;
+		font-size: 0.95em;
+	}
 }
