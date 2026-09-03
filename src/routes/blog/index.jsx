@@ -1,7 +1,7 @@
 import { h } from "preact";
 import style from "./style.module.scss";
 import { MDXProvider } from "@mdx-js/preact";
-import Posts from "./posts";
+import Posts, { publishedPosts } from "./posts";
 import Header from "./Header";
 import { Link } from "preact-router";
 
@@ -10,7 +10,7 @@ const components = {
 };
 
 const MapPosts = () => {
-  return Posts.map(post =>  (
+  return publishedPosts.map(post =>  (
     <div id={post.slug} key={post.slug}>
       <Link class={style.cardLink} id={post.slug} href={"/blog/"+post.slug}>
         <div class={style.card} style={{backgroundImage:'url('+post.image+')'}}>
